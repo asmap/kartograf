@@ -80,10 +80,11 @@ def year_and_month(now):
 def download(url, file):
     print(f'Downloading from {url}')
 
-    response = requests.get(url, stream=True, timeout=300)
-    with open(file, 'wb') as gz:
-        for chunk in response.iter_content(chunk_size=8192):
-            gz.write(chunk)
+    with requests.get(url, stream=True, timeout=300) as response:
+        response.raise_for_status()
+        with open(file, 'wb') as gz:
+            for chunk in response.iter_content(chunk_size=8192):
+                gz.write(chunk)
 
 
 def extract(file, context):
