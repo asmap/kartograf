@@ -27,8 +27,9 @@ def parse_irr(context):
 
     for file in irr_files:
         # We need to know the RIR of the file to check if it is equal to the
-        # source later
-        rir = rir_from_str(str(file))
+        # source later. Only look at the file name, the rest of the path can
+        # contain any directory names, for example "sharing" contains "arin".
+        rir = rir_from_str(file.name)
 
         with codecs.open(file, 'r', encoding='ISO-8859-1') as f:
             lines = f.readlines()

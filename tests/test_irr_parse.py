@@ -49,6 +49,25 @@ def test_parse_validation_cases(tmp_path):
     assert content == ["193.254.30.0/24 AS12726", "212.16.0.0/24 AS12346", "212.17.0.0/24 AS12347", "212.20.0.0/24 AS12345", "212.80.191.0/24 AS12541", "212.166.64.0/19 AS12321", "2345:2ca::/32 AS12345"]
 
 
+def test_rir_detected_from_file_name_only(tmp_path):
+    """
+    The RIR is taken from the file name, not from the directories above it.
+    "sharing" contains "arin" and must not turn the RIPE file into an ARIN one.
+    """
+    work_dir = tmp_path / "sharing"
+    work_dir.mkdir()
+    context = build_test_context(work_dir)
+    parse_irr(context)
+
+    result_file = Path(context.out_dir_irr) / "irr_final.txt"
+    with open(str(result_file), 'r') as f:
+        content = [l.strip() for l in f.readlines()]
+
+    assert "212.16.0.0/24 AS12346" in content
+    # The ARIN entry mirrored in the RIPE file is still ignored
+    assert "212.18.0.0/24 AS12345" not in content
+
+
 def test_bogons_logged_separately(tmp_path):
     '''
     Bogon prefixes and bogon ASNs are logged separately.
