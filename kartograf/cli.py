@@ -103,6 +103,8 @@ def main(args=None):
 
         if args.wait and args.reproduce:
             parser.error("--reproduce is not compatible with --wait.")
+        if args.wipe_data_dir and args.reproduce:
+            parser.error("--wipe_data_dir cannot be used with --reproduce.")
 
         if args.wait and (int(args.wait) < time.time()):
             parser.error(f"Cannot wait for a timestamp in the past ({args.wait})")
