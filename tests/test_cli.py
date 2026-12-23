@@ -119,3 +119,9 @@ def test_version_flag(parser, capsys):
     assert excinfo.value.code == 0
     captured = capsys.readouterr()
     assert "version" in captured.out
+
+
+def test_wipe_with_reproduce_rejected(capsys):
+    with pytest.raises(SystemExit):
+        main(["map", "-r", "/path", "-t", "123", "-wd"])
+    assert "--wipe_data_dir cannot be used with --reproduce" in capsys.readouterr().err
