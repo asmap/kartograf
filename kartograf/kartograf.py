@@ -123,7 +123,9 @@ class Kartograf:
 
     @staticmethod
     def cov(args):
-        coverage(args.map, args.list, args.output_covered, args.output_uncovered)
+        with open(args.map, 'r', encoding='utf-8') as map_file, \
+                open(args.list, 'r', encoding='utf-8') as ip_list_file:
+            coverage(map_file, ip_list_file, args.output_covered, args.output_uncovered)
 
     @staticmethod
     def merge(args):
