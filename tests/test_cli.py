@@ -85,8 +85,8 @@ def test_cov_command(parser):
     ip_file_arg = Path(fixtures_path / "ip_list.txt")
     args = ["cov", str(map_file_arg), str(ip_file_arg), "-oc", "outputfile.txt"]
     parsed_args = parser.parse_args(args)
-    assert parsed_args.map.name == str(map_file_arg)
-    assert parsed_args.list.name == str(ip_file_arg)
+    assert parsed_args.map == str(map_file_arg)
+    assert parsed_args.list == str(ip_file_arg)
     assert parsed_args.output_covered == "outputfile.txt"
 
 def test_cov_both_flags(parser):
@@ -95,10 +95,18 @@ def test_cov_both_flags(parser):
     ip_file_arg = Path(fixtures_path / "ip_list.txt")
     args = ["cov", str(map_file_arg), str(ip_file_arg), "-oc", "outputfile.txt", "-ou", "alsooutput.txt"]
     parsed_args = parser.parse_args(args)
-    assert parsed_args.map.name == str(map_file_arg)
-    assert parsed_args.list.name == str(ip_file_arg)
+    assert parsed_args.map == str(map_file_arg)
+    assert parsed_args.list == str(ip_file_arg)
     assert parsed_args.output_covered == "outputfile.txt"
     assert parsed_args.output_uncovered == "alsooutput.txt"
+
+def test_cov_main_opens_files(capsys):
+    fixtures_path = Path(__file__).parent / "data"
+    map_file_arg = fixtures_path / "map_file.txt"
+    ip_file_arg = fixtures_path / "ip_list.txt"
+    main(["cov", str(map_file_arg), str(ip_file_arg)])
+    captured = capsys.readouterr()
+    assert "A total of 2 IPs out of 3 are covered by the map." in captured.out
 
 def test_help(capsys):
     with pytest.raises(SystemExit) as e:

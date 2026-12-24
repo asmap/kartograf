@@ -1,4 +1,3 @@
-import codecs
 from datetime import datetime, timezone
 import os
 from pathlib import Path
@@ -31,7 +30,7 @@ def parse_irr(context):
         # contain any directory names, for example "sharing" contains "arin".
         rir = rir_from_str(file.name)
 
-        with codecs.open(file, 'r', encoding='ISO-8859-1') as f:
+        with open(file, 'r', encoding='ISO-8859-1') as f:
             lines = f.readlines()
 
         entry_list = []
